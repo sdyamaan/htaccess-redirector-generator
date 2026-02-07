@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Htaccess Redirect Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.95;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #4f46e5;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 30px;
+            margin-top: 15px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #4f46e5;
+        }
+
+        .radio-option label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .generate-btn {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 40px auto;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.5);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .output-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: #f9fafb;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            display: none;
+        }
+
+        .output-section.active {
+            display: block;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .output-header h3 {
+            color: #1f2937;
+            font-size: 1.1rem;
+        }
+
+        .copy-btn {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+            background: #10b981;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: #059669;
+        }
+
+        .output-code {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #1f2937;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .code-line {
+            margin: 5px 0;
+        }
+
+        .keyword {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Htaccess Redirect Generator</h1>
+            <p class="subtitle">Redirect your website from www to non-www or from non-www to www using our Redirect Generator. Paste your website URL in the search bar, select the redirection type, and click Generate.</p>
+        </div>
+
+        <div class="content">
+            <div class="form-group">
+                <label for="domainInput">Enter a domain name</label>
+                <input type="text" id="domainInput" placeholder="https://sdyamaan.github.io/KeyBoard-tester/">
+            </div>
+
+            <div class="form-group">
+                <label>Select redirect type:</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="wwwToNonWww" name="redirectType" value="wwwToNonWww">
+                        <label for="wwwToNonWww">Redirect from www to non-www</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="nonWwwToWww" name="redirectType" value="nonWwwToWww" checked>
+                        <label for="nonWwwToWww">Redirect from non-www to www</label>
+                    </div>
+                </div>
+            </div>
+
+            <button class="generate-btn" onclick="generateHtaccess()">Generate</button>
+
+            <div class="output-section" id="outputSection">
+                <div class="output-header">
+                    <h3>Generated .htaccess Code:</h3>
+                    <button class="copy-btn" onclick="copyCode()">📋 Copy</button>
+                </div>
+                <div class="output-code" id="outputCode"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generateHtaccess() {
+            const domainInput = document.getElementById('domainInput').value.trim();
+            const redirectType = document.querySelector('input[name="redirectType"]:checked').value;
+            const outputSection = document.getElementById('outputSection');
+            const outputCode = document.getElementById('outputCode');
+
+            if (!domainInput) {
+                alert('Please enter a domain name');
+                return;
+            }
+
+            // Extract domain from URL
+            let domain = domainInput;
+            try {
+                const url = new URL(domainInput.startsWith('http') ? domainInput : 'https://' + domainInput);
+                domain = url.hostname.replace('www.', '');
+            } catch (e) {
+                domain = domainInput.replace(/^(https?:\/\/)?(www\.)?/, '').replace(/\/.*$/, '');
+            }
+
+            let htaccessCode = '';
+
+            if (redirectType === 'nonWwwToWww') {
+                htaccessCode = `<span class="keyword">RewriteEngine</span> On
+<span class="keyword">RewriteCond</span> %{HTTP_HOST} ^${domain} [NC]
+<span class="keyword">RewriteRule</span> ^(.*)$ https://www.${domain}/$1 [L,R=301]`;
+            } else {
+                htaccessCode = `<span class="keyword">RewriteEngine</span> On
+<span class="keyword">RewriteCond</span> %{HTTP_HOST} ^www.${domain} [NC]
+<span class="keyword">RewriteRule</span> ^(.*)$ https://${domain}/$1 [L,R=301]`;
+            }
+
+            outputCode.innerHTML = htaccessCode;
+            outputSection.classList.add('active');
+            outputSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function copyCode() {
+            const outputCode = document.getElementById('outputCode');
+            const text = outputCode.innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const copyBtn = document.querySelector('.copy-btn');
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '✓ Copied!';
+                copyBtn.style.background = '#059669';
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                    copyBtn.style.background = '#10b981';
+                }, 2000);
+            }).catch(err => {
+                alert('Failed to copy code');
+            });
+        }
+
+        // Allow Enter key to generate
+        document.getElementById('domainInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateHtaccess();
+            }
+        });
+    </script>
+</body>
+</html>
